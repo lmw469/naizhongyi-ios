@@ -1,7 +1,0 @@
-name: MacIntelTest
-on: workflow_dispatch
-jobs:
-  m:
-    runs-on: macos-15-intel
-    steps:
-      - run: sw_vers && xcodebuild -version && which xcodegen || true

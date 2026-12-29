@@ -87,6 +87,7 @@ final class AppStore: ObservableObject {
     @Published var selDecks: [String] = ["手太阴肺经", "足阳明胃经", "足太阳膀胱经"]
     @Published var quizOnlyKey = false
     @Published var quizCountN = "10"
+    @Published var quizCards: [Card] = []
     @Published var quizRunning = false
     @Published var quizPos = 0
     @Published var quizFlip = false

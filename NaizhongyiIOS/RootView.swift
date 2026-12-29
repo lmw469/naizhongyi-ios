@@ -11,20 +11,38 @@ struct RootView: View {
             }
             VStack(spacing: 0) {
                 Group {
-                    switch s.tab {
-                    case 0: Text("练习").font(.system(size: 20)).foregroundColor(s.textC)
-                    case 1: Text("复习").font(.system(size: 20)).foregroundColor(s.textC)
-                    case 2: Text("药典").font(.system(size: 20)).foregroundColor(s.textC)
-                    default: Text("我的").font(.system(size: 20)).foregroundColor(s.textC)
+                    if !s.loaded {
+                        Text("正在载入题库…").font(.system(size: 16)).foregroundColor(s.textC)
+                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    } else {
+                        switch s.tab {
+                        case 0: LearnView()
+                        case 1: ReviewView()
+                        case 2: Text("药典页").font(.system(size: 20)).foregroundColor(s.textC).frame(maxWidth: .infinity, maxHeight: .infinity)
+                        default: Text("我的页").font(.system(size: 20)).foregroundColor(s.textC).frame(maxWidth: .infinity, maxHeight: .infinity)
+                        }
                     }
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 BottomBarView()
             }
+            overlays
         }
     }
 }
 
+extension RootView {
+    @ViewBuilder
+    var overlays: some View {
+        CompareQuizOverlay()
+        QuizSettingsSheet()
+        QuizJumpOverlay()
+        ExamCardOverlay()
+        ExamConfirmOverlay()
+        ReviewDeckSheet()
+        QuizDeckSheet()
+    }
+}
 struct BottomBarView: View {
     @EnvironmentObject var s: AppStore
     private let labels = ["练习", "复习", "药典", "我的"]

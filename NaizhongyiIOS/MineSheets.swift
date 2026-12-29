@@ -67,8 +67,8 @@ struct EyeBgSheet: View {
                         onPick()
                     }
                     if s.eyeBgHasCustom {
-                        TTextBtn(text: "恢复默认背景", bg: s.cardDarkC, fg: s.textC, radius: 12, fontSize: 14, padV: 12,
-                                 borderW: s.darkMode ? 1 : 1.5, borderColor: s.woodLightC, fillWidth: true) {
+                        TTextBtn(text: "恢复默认背景", bg: s.cardDarkC, fg: s.textC, radius: 12, fontSize: 14,
+                                 borderW: s.darkMode ? 1 : 1.5, borderColor: s.woodLightC, padV: 12, fillWidth: true) {
                             try? FileManager.default.removeItem(at: s.eyeBgFileURL())
                             s.eyeBgPath = ""
                             s.eyeBgImage = nil

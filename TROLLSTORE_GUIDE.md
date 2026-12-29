@@ -1,8 +1,8 @@
 # 奶中医 iOS · 巨魔（TrollStore）安装与更新说明
 
 > 适用：装有 TrollStore（巨魔）的 iPhone。免费、永久（不掉签、不过期）、应用内一键更新。
-> 安装包：`NaizhongyiIOS.ipa`（ad-hoc 签名，1,713,670 字节，SHA-256 `3DCD1E0FF80F9A76DFD8A8CB858BA2CFEF801371793B321D7909B1BC962FF42F`）
-> 本应用版本：2.0（build 11），Bundle ID `com.study.tcm`，显示名「奶中医」。
+> 安装包：`NaizhongyiIOS.ipa`（ad-hoc 签名，1,715,496 字节，SHA-256 `3EE4B22AF8E28590ABDD9B5562F44D86DB9E46D7EB7225880B5631E3EB6EC5BA`）
+> 本应用版本：2.1（build 12），Bundle ID `com.study.tcm`，显示名「奶中医」。
 
 ## 第 0 步：先确认同学的 iPhone 能不能用巨魔（最关键）
 
@@ -41,14 +41,14 @@ TrollStore 利用系统签名校验漏洞，**只支持特定 iOS 版本**（截
 **方法 A（推荐，一步安装）**：iPhone 用 Safari，地址栏粘贴打开：
 
 ```
-apple-magnifier://install?url=https://gitee.com/limengweidawang/naizhongyi/releases/download/v2.0/NaizhongyiIOS.ipa
+apple-magnifier://install?url=https://gitee.com/limengweidawang/naizhongyi/releases/download/v2.1/NaizhongyiIOS.ipa
 ```
 
 弹出 TrollStore 安装界面 → 点 **Install（安装）** → 完成 → 回桌面打开「奶中医」。
 
-**方法 B**：Safari 打开 `https://gitee.com/limengweidawang/naizhongyi/releases/download/v2.0/NaizhongyiIOS.ipa` 下载 IPA → 在「文件」App 里点这个 IPA → 共享 → **TrollStore**（或长按 → 用 TrollStore 打开）→ Install。
+**方法 B**：Safari 打开 `https://gitee.com/limengweidawang/naizhongyi/releases/download/v2.1/NaizhongyiIOS.ipa` 下载 IPA → 在「文件」App 里点这个 IPA → 共享 → **TrollStore**（或长按 → 用 TrollStore 打开）→ Install。
 
-> 如果 Gitee 链接打不开，临时替代：`https://github.com/lmw469/naizhongyi-ios/releases/download/ios-v2.0-build11/NaizhongyiIOS.ipa`（国内速度可能慢）。
+> 如果 Gitee 链接打不开，临时替代：`https://github.com/lmw469/naizhongyi-ios/releases/download/ios-v2.1-build12/NaizhongyiIOS.ipa`（国内速度可能慢）。
 
 ## 第 4 步：以后更新（应用内一键，免重装、数据不丢）
 
@@ -61,7 +61,7 @@ apple-magnifier://install?url=https://gitee.com/limengweidawang/naizhongyi/relea
 
 > 先确认你 iPhone 的 iOS 版本（设置→通用→关于本机→软件版本）：巨魔只支持 14.0–16.6.1、16.7 RC、17.0、26.6.1、27.0 RC–27.x，不在这个范围装不了，告诉我版本我再看别的办法。
 > 装好 TrollStore 后：打开它 → 设置 → 打开 URL Scheme Enabled。
-> 然后用 Safari 打开：`apple-magnifier://install?url=https://gitee.com/limengweidawang/naizhongyi/releases/download/v2.0/NaizhongyiIOS.ipa` → 点 Install 安装。
+> 然后用 Safari 打开：`apple-magnifier://install?url=https://gitee.com/limengweidawang/naizhongyi/releases/download/v2.1/NaizhongyiIOS.ipa` → 点 Install 安装。
 > 以后想更新：打开「奶中医」→ 我的 → 检查更新 → 下载更新 → 在 TrollStore 里点 Install 就行，进度不会丢。
 
 ## 发布者（你）的上传步骤
@@ -77,5 +77,5 @@ apple-magnifier://install?url=https://gitee.com/limengweidawang/naizhongyi/relea
 ## 常见问题
 
 - **点链接没反应 / 没弹 TrollStore**：确认是用 Safari 打开、TrollStore 已装且 URL Scheme Enabled 已开。
-- **TrollStore 里安装报错**：确认下载的 IPA 完整（1,713,670 字节），或换方法 B 手动安装。
+- **TrollStore 里安装报错**：确认下载的 IPA 完整（1,715,496 字节），或换方法 B 手动安装。
 - **同学系统已升级、不在支持范围**：巨魔无解，只能：① 借学校/朋友的开发者账号走 TestFlight；② 换我做的 PWA 网页版；③ 免费 Apple ID 自签（7 天重装）。

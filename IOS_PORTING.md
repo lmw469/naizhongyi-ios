@@ -39,7 +39,7 @@
 - [x] 药典页：中药查询、快快记、TTS 控制条
 - [x] 我的页：主页、学习报告、卡库管理、批量导入、云同步、护眼背景/显示/裁剪、提醒、头像、编辑卡片、大字模式
 - [x] 云端构建通过（Codemagic build #6，BUILD SUCCEEDED，IPA 1.70MB；含全部数据资产）
-- [x] GitHub Release `ios-v2.0-build11` 发布 IPA 与 Xcode 工程
+- [x] GitHub Release `ios-v2.1-build12` 发布 IPA 与 Xcode 工程
 - [x] TrollStore（巨魔）适配：ad-hoc 签名 IPA、`apple-magnifier://install?url=` 应用内更新（`LSApplicationQueriesSchemes` 已加）、`update.json` 合并 iOS 字段、安装更新说明 `TROLLSTORE_GUIDE.md`
 - [ ] 真机/模拟器运行实测（需要 macOS/iPhone；本机 Windows 无法运行 iOS 模拟器）
 

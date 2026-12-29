@@ -2,25 +2,31 @@
 
 奶中医 iOS 端（原生 SwiftUI，iOS 16+，仅 iPhone 竖屏）。功能对齐奶中医11（versionCode 11 / versionName 2.0）。
 
-- 数据资产（与鸿蒙/安卓同一套）：`NaizhongyiIOS/Data/` 下 cards.json、cloze.json、compare.json、quiz.json、quick.json
-- 云端构建（无需 Mac）：Codemagic 免费套餐（`mac_mini_m2`，500 分钟/月）；配置见 `codemagic.yaml`，工作流 `ios-unsigned`，产物 `NaizhongyiIOS-unsigned.ipa`（未签名）
-- 安装到 iPhone（无 Mac、无付费开发者账号）：在 Windows 上用 Sideloadly / 爱思助手，以免费 Apple ID 对未签名 IPA 重签并安装（免费账号签名 7 天有效，到期重签；Windows 需装 iTunes 与 Apple Mobile Device 支持）
-- 备用：GitHub Actions 工作流（`.github/workflows/ios.yml`），需要 GitHub macOS runner 可用时
-- 本地（Mac）构建：`brew install xcodegen && xcodegen generate`，再用 Xcode 打开 `NaizhongyiIOS.xcodeproj`；`Info.plist` 由 XcodeGen 按 `project.yml` 生成
+## 下载与安装（无需 Mac）
+
+- 未签名 IPA：本仓库 Releases → `ios-v2.0-build11` → `NaizhongyiIOS-unsigned.ipa`
+- 安装步骤见 [`iOS_INSTALL_GUIDE.md`](iOS_INSTALL_GUIDE.md)：Windows 上用 Sideloadly（或爱思助手）配合自己的免费 Apple ID 自签安装；免费账号 7 天需重签。
+- Xcode 工程：Releases 里的 `NaizhongyiIOS.xcodeproj.zip`，或本机 Mac 上 `brew install xcodegen && xcodegen generate` 后打开 `NaizhongyiIOS.xcodeproj`。
+
+## 云端构建（无 Mac）
+
+- 主链路：**Codemagic**（免费 500 分钟/月 macOS M2），配置见 `codemagic.yaml`，工作流 `ios-unsigned`（XcodeGen 生成工程 → xcodebuild Release iphoneos 无签名构建 → 打包 `NaizhongyiIOS-unsigned.ipa`）。
+- 备用：`.github/workflows/ios.yml`（GitHub Actions，`macos-15-intel`）。当前账号的 macOS runner 长期排队未启用，仅备将来使用。
 
 ## 目录
 
 ```
 NaizhongyiIOS/
-  NaizhongyiApp.swift      入口
-  Models.swift / Store.swift / Logic*.swift    数据模型、持久化、题库与复习逻辑
-  Theme.swift / Components.swift              主题（浅色星露谷 / 深色液态玻璃）与公共控件
-  LearnView.swift / QuizView.swift / ReviewView.swift / HerbView.swift / MineView.swift   四页 UI
-  Data/*.json                                  数据资产
-  Resources/Assets.xcassets/AppIcon.appiconset 应用图标
-project.yml                  XcodeGen 工程定义（bundle id com.study.tcm，显示名 奶中医）
-codemagic.yaml               Codemagic 云构建（未签名 IPA）
-.github/workflows/ios.yml    GitHub Actions 备用云构建
+  NaizhongyiApp.swift          入口
+  Models.swift                 数据模型
+  AppStore.swift + Store+*.swift   状态、持久化、业务逻辑（对比/提要/习题/考试/复习/药典/我的/云同步）
+  Theme.swift / Components.swift   主题（浅色星露谷 / 深色液态玻璃）与公共控件
+  LearnView.swift / QuizView.swift / ExamViews.swift / ReviewView.swift / HerbView.swift / MineView.swift / MineSheets.swift / RootView.swift
+  Data/*.json                  数据资产（cards 942 / cloze 62 / compare 38 / quiz 6467 题 / quick 21 章 208 组）
+  Resources/Assets.xcassets    应用图标
+project.yml                    XcodeGen 工程定义（bundle id com.study.tcm，显示名 奶中医）
+codemagic.yaml                 Codemagic 云构建（未签名 IPA）
+.github/workflows/ios.yml      GitHub Actions 备用云构建
 ```
 
 ## 版本
@@ -29,3 +35,4 @@ codemagic.yaml               Codemagic 云构建（未签名 IPA）
 - CFBundleShortVersionString：2.0
 - CFBundleVersion：11
 - Bundle ID：com.study.tcm
+- 最低系统：iOS 16.0

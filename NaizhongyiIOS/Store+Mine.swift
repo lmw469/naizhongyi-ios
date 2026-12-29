@@ -522,12 +522,14 @@ extension AppStore {
         saveCloudConfig()
     }
 
+    @MainActor
     func verifyCloudAvatar(_ url: String) async -> Bool {
         let t = cloudAvatarUrl.isEmpty ? url : cloudAvatarUrl
         guard let b = try? await cloudHttp("GET", t, nil) else { return false }
         return b.contains("nzy-avatar-v1") && b.contains("avatarImgB64")
     }
 
+    @MainActor
     func syncRegistryAvatarUrl() async {
         do {
             let acc = cloudAccount.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
@@ -551,6 +553,7 @@ extension AppStore {
         } catch { }
     }
 
+    @MainActor
     func saveCloudAvatar() async -> Bool {
         if avatarImgB64.isEmpty { return false }
         do {
@@ -573,6 +576,7 @@ extension AppStore {
         }
     }
 
+    @MainActor
     func restoreSeparateAvatar() async -> String {
         if cloudAvatarUrl.isEmpty { return "（云端暂时没有照片头像记录，请在原设备先上传一次）" }
         var step = "读取云端头像"

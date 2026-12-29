@@ -40,6 +40,7 @@
 - [x] 我的页：主页、学习报告、卡库管理、批量导入、云同步、护眼背景/显示/裁剪、提醒、头像、编辑卡片、大字模式
 - [x] 云端构建通过（Codemagic build #6，BUILD SUCCEEDED，IPA 1.70MB；含全部数据资产）
 - [x] GitHub Release `ios-v2.0-build11` 发布 IPA 与 Xcode 工程
+- [x] TrollStore（巨魔）适配：ad-hoc 签名 IPA、`apple-magnifier://install?url=` 应用内更新（`LSApplicationQueriesSchemes` 已加）、`update.json` 合并 iOS 字段、安装更新说明 `TROLLSTORE_GUIDE.md`
 - [ ] 真机/模拟器运行实测（需要 macOS/iPhone；本机 Windows 无法运行 iOS 模拟器）
 
 ## 已知未验证 / 注意事项
@@ -48,5 +49,5 @@
 2. `backdropBlur` 同样用渐变高光 + 近实玻璃近似；与鸿蒙观感略有差别。
 3. 云同步与安卓/鸿蒙共用同一 jsonstorage 账号与 `nzy-sync-v4` 数据格式（算法逐行移植），但未在 iOS 真机实测。
 4. 提醒使用本机通知（UNUserNotificationCenter），首次开启会弹系统通知权限；到点提醒在锁屏/通知中心显示。
-5. 更新检查沿用 Gitee update.json 清单；iOS 上“下载更新”只打开浏览器，不能自动安装。
+5. 更新检查沿用 Gitee update.json 清单（iOS 读 iosVersionCode/iosVersionName/iosUrl/iosNotes 字段）；“下载更新”会通过 apple-magnifier:// 唤起 TrollStore 安装新 IPA，未装 TrollStore 时退回浏览器。
 6. 护眼背景选图使用 UIImagePickerController（相册），仅静态图片；裁剪为 9:20 并输出 1080×2400 JPEG，保存到 App 沙盒。

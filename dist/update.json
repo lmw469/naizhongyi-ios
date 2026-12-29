@@ -1,0 +1,10 @@
+{
+  "versionCode": 11,
+  "versionName": "2.0",
+  "url": "https://gitee.com/limengweidawang/naizhongyi/releases/download/v2.0/%E5%A5%B6%E4%B8%AD%E5%8C%BB11.apk",
+  "notes": "奶中医11（v2.0）：安卓端按鸿蒙最新版逐页 1:1 重写界面——练习页（挖空填空/易混对比+对比小测/中药习题+答题卡/练习设置/本章提要/学习统计/模拟考试全流程）、复习页（闪卡+随机抽背+牌组筛选弹层）、药典页（中药查询+快快记21章208组）、我的页（学习报告/卡库管理/批量导入/云端同步/护眼背景裁剪/护眼显示/提醒/头像昵称/大字模式）全部对齐鸿蒙版式与文案。深色护眼模式升级为液态玻璃：多层流动青黛柔光、卡片玻璃渐变高光描边与投影、底栏玻璃高光、弹层近实玻璃；留空改为与鸿蒙一致的同色下划线（无底色块）。保留云同步、应用内更新、提醒、朗读等全部功能；浅色星露谷风格保持不变。",
+  "iosVersionCode": 11,
+  "iosVersionName": "2.0",
+  "iosUrl": "https://gitee.com/limengweidawang/naizhongyi/releases/download/v2.0/NaizhongyiIOS.ipa",
+  "iosNotes": "奶中医 iOS 2.0（build 11）：原生 SwiftUI 版，功能对齐奶中医11；支持 TrollStore（巨魔）永久安装，应用内「检查更新→下载更新」会自动唤起 TrollStore 安装新版本、学习数据保留。"
+}

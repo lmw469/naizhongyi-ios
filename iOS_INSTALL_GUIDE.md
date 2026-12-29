@@ -1,6 +1,7 @@
 # 奶中医 iOS（v2.0 / build 11）安装说明（无需 Mac、无需 99 美元开发者账号）
 
-> 安装包：`奶中医11-iOS-unsigned.ipa`（1.70 MB，未签名）
+> 安装包：`NaizhongyiIOS.ipa`（1.71 MB，ad-hoc 签名）
+> 如果同学的 iPhone 能装 TrollStore（巨魔），优先用 `TROLLSTORE_GUIDE.md` 里的方法：免费、永久、应用内一键更新。下面 Sideloadly 方法是在不能用巨魔时的备用方案（7 天重签）。
 > 源码与构建：https://github.com/lmw469/naizhongyi-ios （Codemagic 云端 macOS 构建，`codemagic.yaml`）
 > 说明：iOS 上「检查更新」只能提示并打开浏览器，不能像安卓那样自动下载安装。要装新版需重新下载 IPA 再走一遍下面流程。
 
@@ -10,7 +11,7 @@
 - 一台 iPhone（系统 iOS 16 及以上）
 - 数据线（或同一 Wi-Fi 下用无线安装，第一次建议用线）
 - 你自己的 Apple ID（免费账号即可，不要用别人的）
-- 本目录下的 `奶中医11-iOS-unsigned.ipa`
+- 本目录下的 `NaizhongyiIOS.ipa`
 
 ## 二、推荐流程：Sideloadly 自签安装
 
@@ -18,7 +19,7 @@
 2. 电脑安装 **Sideloadly**（官网 https://sideloadly.io/ 下载 Windows 版）
 3. iPhone 用数据线连电脑，手机弹「信任此电脑」点信任；解锁手机保持亮屏
 4. 打开 Sideloadly：
-   - `IPA` 一栏把桌面的 `奶中医11-iOS-unsigned.ipa` 拖进去
+   - `IPA` 一栏把桌面的 `NaizhongyiIOS.ipa` 拖进去
    - `Apple ID` 填你的 Apple ID（免费账号）
    - 点 **Start**，按提示输入 Apple ID 密码（如开了双重认证，输入收到的验证码）
 5. 首次安装后：iPhone 打开 **设置 → 通用 → VPN与设备管理 → 开发者 App**，点你的 Apple ID → **信任**
@@ -33,7 +34,7 @@
 ### 备选：爱思助手（i4Tools）
 
 1. 电脑装爱思助手，iPhone 连接
-2. 工具箱 → **IPA签名** → 添加 `奶中医11-iOS-unsigned.ipa` → 勾选、填 Apple ID 签名
+2. 工具箱 → **IPA签名** → 添加 `NaizhongyiIOS.ipa` → 勾选、填 Apple ID 签名
 3. 签名完成后在「我的设备 → 应用」里安装签名好的 IPA
 4. 同样需要到 iPhone 设置里信任开发者证书
 

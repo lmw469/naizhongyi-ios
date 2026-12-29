@@ -4,7 +4,9 @@
 
 ## 下载与安装（无需 Mac）
 
-- 未签名 IPA：本仓库 Releases → `ios-v2.0-build11` → `NaizhongyiIOS-unsigned.ipa`
+- **TrollStore（巨魔）版（推荐，免费永久 + 应用内一键更新）**：Releases → `ios-v2.0-build11` → `NaizhongyiIOS.ipa`（已做 ad-hoc 签名）。安装与更新步骤见 [`TROLLSTORE_GUIDE.md`](TROLLSTORE_GUIDE.md)；应用内「我的 → 检查更新 → 下载更新」会通过 `apple-magnifier://` 唤起 TrollStore 安装新版（需 TrollStore 打开 URL Scheme Enabled）。
+
+- Sideloadly/爱思助手备用：`NaizhongyiIOS.ipa` 也可用免费 Apple ID 自签安装（7 天需重签），步骤见 `iOS_INSTALL_GUIDE.md`
 - 安装步骤见 [`iOS_INSTALL_GUIDE.md`](iOS_INSTALL_GUIDE.md)：Windows 上用 Sideloadly（或爱思助手）配合自己的免费 Apple ID 自签安装；免费账号 7 天需重签。
 - Xcode 工程：Releases 里的 `NaizhongyiIOS.xcodeproj.zip`，或本机 Mac 上 `brew install xcodegen && xcodegen generate` 后打开 `NaizhongyiIOS.xcodeproj`。
 

@@ -34,8 +34,8 @@ let STAMPS: [(text: String, color: UInt32)] = [
 ]
 
 let UPDATE_MANIFEST_URL = "https://gitee.com/limengweidawang/naizhongyi/raw/master/update.json"
-let APP_VERSION_CODE = 11
-let APP_VERSION_NAME = "2.0"
+let APP_VERSION_CODE = 12
+let APP_VERSION_NAME = "2.1"
 
 // 液态玻璃背景（深色护眼模式）
 struct GlassBackground: View {

@@ -219,6 +219,8 @@ struct EyeCropView: View {
 
     var body: some View {
         if let bmp = s.cropImage {
+            let imgW = max(bmp.size.width, 1)
+            let imgH = max(bmp.size.height, 1)
             ZStack {
                 Color(hex: 0x0B0E0D, alpha: 0.96).ignoresSafeArea()
                 VStack(spacing: 12) {
@@ -227,7 +229,7 @@ struct EyeCropView: View {
                         .foregroundColor(Color(hex: 0xF2F6F3))
                         .frame(maxWidth: .infinity)
                         .multilineTextAlignment(.center)
-                    Text("双指缩放 · 单指拖动调整位置")
+                    Text("双指缩放 · 单指拖动调整位置 · 当前 " + String(format: "%.1f", scale) + "×")
                         .font(.system(size: 12))
                         .foregroundColor(Color(hex: 0xD8E2D5))
                         .frame(maxWidth: .infinity)
@@ -236,8 +238,6 @@ struct EyeCropView: View {
                         let fitW = min(g.size.width, g.size.height * 9.0 / 20.0)
                         let fw = max(fitW, 1)
                         let fh = fw * 20.0 / 9.0
-                        let imgW = max(bmp.size.width, 1)
-                        let imgH = max(bmp.size.height, 1)
                         let cover = max(fw / imgW, fh / imgH)
                         let baseW = imgW * cover
                         let baseH = imgH * cover
@@ -280,9 +280,29 @@ struct EyeCropView: View {
                             frameW = fw
                             frameH = fh
                         }
-                        .onChange(of: fw) { v in frameW = v }
+                        .onChange(of: fw) { v in
+                            frameW = v
+                            frameH = v * 20.0 / 9.0
+                        }
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
+
+                    // 辅助缩放按钮（双指不方便时可用；按取景框中心缩放，并同步手势基准避免跳变）
+                    HStack(spacing: 10) {
+                        TTextBtn(text: "－ 缩小", bg: Color(hex: 0x1B2A24, alpha: 0.8), fg: Color(hex: 0xF2F6F3), radius: 10, fontSize: 13,
+                                 borderW: 1, borderColor: Color(hex: 0x8FB3A4), padV: 8, fillWidth: true) {
+                            applyZoom(-0.2, imgW: imgW, imgH: imgH)
+                        }
+                        TTextBtn(text: "重置取景", bg: Color(hex: 0x1B2A24, alpha: 0.8), fg: Color(hex: 0xF2F6F3), radius: 10, fontSize: 13,
+                                 borderW: 1, borderColor: Color(hex: 0x8FB3A4), padV: 8, fillWidth: true) {
+                            scale = 1; offX = 0; offY = 0
+                            startScale = 1; startX = 0; startY = 0
+                        }
+                        TTextBtn(text: "＋ 放大", bg: Color(hex: 0x1B2A24, alpha: 0.8), fg: Color(hex: 0xF2F6F3), radius: 10, fontSize: 13,
+                                 borderW: 1, borderColor: Color(hex: 0x8FB3A4), padV: 8, fillWidth: true) {
+                            applyZoom(0.2, imgW: imgW, imgH: imgH)
+                        }
+                    }
 
                     if !s.eyeBgTip.isEmpty {
                         Text(s.eyeBgTip)
@@ -296,15 +316,6 @@ struct EyeCropView: View {
                                  borderW: 1, borderColor: Color(hex: 0x8FB3A4), padV: 12, fillWidth: true) {
                             s.cropImage = nil
                             s.eyeBgTip = ""
-                        }
-                        TTextBtn(text: "重置取景", bg: Color(hex: 0x1B2A24, alpha: 0.8), fg: Color(hex: 0xF2F6F3), radius: 12, fontSize: 14,
-                                 borderW: 1, borderColor: Color(hex: 0x8FB3A4), padV: 12, fillWidth: true) {
-                            scale = 1
-                            offX = 0
-                            offY = 0
-                            startScale = 1
-                            startX = 0
-                            startY = 0
                         }
                         TTextBtn(text: "重新选择", bg: Color(hex: 0x1B2A24, alpha: 0.8), fg: Color(hex: 0xF2F6F3), radius: 12, fontSize: 14,
                                  borderW: 1, borderColor: Color(hex: 0x8FB3A4), padV: 12, fillWidth: true) {
@@ -330,38 +341,61 @@ struct EyeCropView: View {
             .ignoresSafeArea()
         }
     }
+
+    // 以取景框中心为锚点改变缩放；同时同步手势基准值，避免按钮后第一次拖动/捏合跳变
+    private func applyZoom(_ delta: CGFloat, imgW: CGFloat, imgH: CGFloat) {
+        let fw = max(frameW, 1)
+        let fh = fw * 20.0 / 9.0
+        let cover = max(fw / imgW, fh / imgH)
+        let bw = imgW * cover
+        let bh = imgH * cover
+        let ns = min(max(scale + delta, 1), 3)
+        let nmx = max(0, (bw * ns - fw) / 2)
+        let nmy = max(0, (bh * ns - fh) / 2)
+        scale = ns
+        offX = min(max(offX, -nmx), nmx)
+        offY = min(max(offY, -nmy), nmy)
+        startScale = ns
+        startX = offX
+        startY = offY
+    }
 }
 
 extension AppStore {
     func applyEyeCrop(image: UIImage, frameW: CGFloat, frameH: CGFloat, scale: CGFloat, offX: CGFloat, offY: CGFloat) -> Bool {
-        if frameW <= 0 || frameH <= 0 { return false }
-        let pxW = image.size.width * image.scale
-        let pxH = image.size.height * image.scale
+        // 取景框固定为 9:20（即使 frameH 还没被 onAppear/onChange 写入，也能按 frameW 推导出正确比例）
+        if frameW <= 0 { return false }
+        let fw = frameW
+        let fh = fw * 20.0 / 9.0
+        let pxW0 = image.size.width * image.scale
+        let pxH0 = image.size.height * image.scale
+        if pxW0 < 1 || pxH0 < 1 { return false }
         let fmt0 = UIGraphicsImageRendererFormat()
         fmt0.scale = 1
-        let norm = UIGraphicsImageRenderer(size: CGSize(width: pxW, height: pxH), format: fmt0).image { _ in
-            image.draw(in: CGRect(x: 0, y: 0, width: pxW, height: pxH))
+        let norm = UIGraphicsImageRenderer(size: CGSize(width: pxW0, height: pxH0), format: fmt0).image { _ in
+            image.draw(in: CGRect(x: 0, y: 0, width: pxW0, height: pxH0))
         }
         guard let cg = norm.cgImage else { return false }
         let imgW = max(image.size.width, 1)
         let imgH = max(image.size.height, 1)
-        let cover = max(frameW / imgW, frameH / imgH)
+        let cover = max(fw / imgW, fh / imgH)
         let baseW = imgW * cover
         let baseH = imgH * cover
-        let dispW = baseW * scale
-        let dispH = baseH * scale
+        let sc = min(max(scale, 1), 3)
+        let dispW = baseW * sc
+        let dispH = baseH * sc
         guard dispW > 0 && dispH > 0 else { return false }
-        let fx0 = 0.5 + (-frameW / 2 - offX) / dispW
-        let fx1 = 0.5 + (frameW / 2 - offX) / dispW
-        let fy0 = 0.5 + (-frameH / 2 - offY) / dispH
-        let fy1 = 0.5 + (frameH / 2 - offY) / dispH
-        let sx = fx0 * pxW
-        let sy = fy0 * pxH
-        let sw = (fx1 - fx0) * pxW
-        let sh = (fy1 - fy0) * pxH
+        let fx0 = 0.5 + (-fw / 2 - offX) / dispW
+        let fx1 = 0.5 + (fw / 2 - offX) / dispW
+        let fy0 = 0.5 + (-fh / 2 - offY) / dispH
+        let fy1 = 0.5 + (fh / 2 - offY) / dispH
+        let sx = fx0 * CGFloat(cg.width)
+        let sy = fy0 * CGFloat(cg.height)
+        let sw = (fx1 - fx0) * CGFloat(cg.width)
+        let sh = (fy1 - fy0) * CGFloat(cg.height)
         let rect = CGRect(x: sx, y: sy, width: sw, height: sh).integral
             .intersection(CGRect(x: 0, y: 0, width: CGFloat(cg.width), height: CGFloat(cg.height)))
-        if rect.isEmpty { return false }
+        if rect.isEmpty || rect.width < 1 || rect.height < 1 { return false }
         guard let cropped = cg.cropping(to: rect) else { return false }
         let croppedImg = UIImage(cgImage: cropped)
         let fmt = UIGraphicsImageRendererFormat()
@@ -385,7 +419,6 @@ extension AppStore {
         return true
     }
 }
-
 // MARK: - 头像与昵称弹窗
 struct AvatarDialog: View {
     @EnvironmentObject var s: AppStore

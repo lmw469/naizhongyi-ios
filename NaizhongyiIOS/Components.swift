@@ -60,23 +60,35 @@ struct TInputField: View {
     var padH: CGFloat = 12
     var borderW: CGFloat? = nil
     var keyboard: UIKeyboardType = .default
+    var secure: Bool = false
 
     var body: some View {
         let shape = RoundedRectangle(cornerRadius: radius)
-        TextField("", text: $text, prompt: Text(placeholder).foregroundColor(s.subC))
-            .font(.system(size: fontSize))
-            .foregroundColor(s.textC)
-            .keyboardType(keyboard)
-            .autocorrectionDisabled()
-            .textInputAutocapitalization(.never)
-            .padding(.horizontal, padH)
-            .frame(height: height)
-            .background(bg ?? s.cardC)
-            .overlay(shape.stroke(s.woodLightC, lineWidth: borderW ?? (s.darkMode ? 1 : 2)))
-            .clipShape(shape)
+        Group {
+            if secure {
+                SecureField("", text: $text, prompt: Text(placeholder).foregroundColor(s.subC))
+                    .font(.system(size: fontSize))
+                    .foregroundColor(s.textC)
+                    .autocorrectionDisabled()
+                    .textInputAutocapitalization(.never)
+                    .padding(.horizontal, padH)
+                    .frame(height: height)
+            } else {
+                TextField("", text: $text, prompt: Text(placeholder).foregroundColor(s.subC))
+                    .font(.system(size: fontSize))
+                    .foregroundColor(s.textC)
+                    .keyboardType(keyboard)
+                    .autocorrectionDisabled()
+                    .textInputAutocapitalization(.never)
+                    .padding(.horizontal, padH)
+                    .frame(height: height)
+            }
+        }
+        .background(bg ?? s.cardC)
+        .overlay(shape.stroke(s.woodLightC, lineWidth: borderW ?? (s.darkMode ? 1 : 2)))
+        .clipShape(shape)
     }
 }
-
 // MARK: - 多行输入框（TArea）
 struct TAreaField: View {
     @EnvironmentObject var s: AppStore

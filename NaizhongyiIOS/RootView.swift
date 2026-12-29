@@ -12,14 +12,16 @@ struct RootView: View {
             VStack(spacing: 0) {
                 Group {
                     if !s.loaded {
-                        Text("正在载入题库…").font(.system(size: 16)).foregroundColor(s.textC)
+                        Text("正在载入题库…")
+                            .font(.system(size: 16))
+                            .foregroundColor(s.textC)
                             .frame(maxWidth: .infinity, maxHeight: .infinity)
                     } else {
                         switch s.tab {
                         case 0: LearnView()
                         case 1: ReviewView()
-                        case 2: Text("药典页").font(.system(size: 20)).foregroundColor(s.textC).frame(maxWidth: .infinity, maxHeight: .infinity)
-                        default: Text("我的页").font(.system(size: 20)).foregroundColor(s.textC).frame(maxWidth: .infinity, maxHeight: .infinity)
+                        case 2: HerbView()
+                        default: MineView()
                         }
                     }
                 }
@@ -29,20 +31,34 @@ struct RootView: View {
             overlays
         }
     }
+
+    private func pickEyeImage() {
+        ImagePickerCoordinator.shared.onPick = { img in
+            s.cropImage = img
+            s.eyeBgTip = ""
+        }
+        ImagePickerCoordinator.shared.pick()
+    }
 }
 
 extension RootView {
     @ViewBuilder
     var overlays: some View {
-        CompareQuizOverlay()
+        ReviewDeckSheet()
+        QuizDeckSheet()
         QuizSettingsSheet()
         QuizJumpOverlay()
         ExamCardOverlay()
         ExamConfirmOverlay()
-        ReviewDeckSheet()
-        QuizDeckSheet()
+        CompareQuizOverlay()
+        EyeBgSheet(onPick: { pickEyeImage() })
+        EyeDisplaySheet()
+        EyeCropView()
+        AvatarDialog()
+        EditCardDialog()
     }
 }
+
 struct BottomBarView: View {
     @EnvironmentObject var s: AppStore
     private let labels = ["练习", "复习", "药典", "我的"]
@@ -75,6 +91,7 @@ struct BottomBarView: View {
                                 )
                             )
                             .clipShape(shape)
+                            .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
                 }

@@ -448,6 +448,7 @@ final class AppStore: ObservableObject {
         largeFont ? (base * 1.15) : base
     }
 
+    var eyeBgHasCustom: Bool { !eyeBgPath.isEmpty && eyeBgImage != nil }
     var eyeOverlayPct: Int {
         Int((89.0 - Double(min(max(eyeBgBrightness, 0), 100)) * 0.38).rounded())
     }

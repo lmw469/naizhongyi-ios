@@ -1,0 +1,45 @@
+name: NaizhongyiIOS
+options:
+  bundleIdPrefix: com.study
+  deploymentTarget:
+    iOS: "16.0"
+  xcodeVersion: "15.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+    DEVELOPMENT_TEAM: ""
+
+targets:
+  NaizhongyiIOS:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: NaizhongyiIOS
+        excludes:
+          - "Info.plist"
+    info:
+      path: NaizhongyiIOS/Info.plist
+      properties:
+        CFBundleDisplayName: "奶中医"
+        CFBundleShortVersionString: "2.0"
+        CFBundleVersion: "11"
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UIRequiresFullScreen: true
+        NSPhotoLibraryUsageDescription: "用于选择护眼背景图或自定义头像，图片仅保存在本机。"
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.study.tcm
+        PRODUCT_NAME: NaizhongyiIOS
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1"
+        ENABLE_USER_SCRIPT_SANDBOXING: YES
+        SWIFT_EMIT_LOC_STRINGS: NO
+        CODE_SIGN_STYLE: Automatic

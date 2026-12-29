@@ -327,8 +327,7 @@ final class AppStore: ObservableObject {
 
         darkMode = defaults.bool(forKey: "darkmode")
         remindOn = defaults.bool(forKey: "remindon")
-        remindHour = defaults.integer(forKey: "remindhour") == 0 ? 20 : defaults.integer(forKey: "remindhour")
-        if defaults.object(forKey: "remindhour") != nil { remindHour = defaults.integer(forKey: "remindhour") }
+        remindHour = defaults.object(forKey: "remindhour") != nil ? defaults.integer(forKey: "remindhour") : 20
         remindMin = defaults.integer(forKey: "remindmin")
         remindId = defaults.object(forKey: "remindid") != nil ? defaults.integer(forKey: "remindid") : -1
 
@@ -448,10 +447,9 @@ final class AppStore: ObservableObject {
         largeFont ? (base * 1.15) : base
     }
 
-    func eyeOverlayPct() -> Int {
+    var eyeOverlayPct: Int {
         Int((89.0 - Double(min(max(eyeBgBrightness, 0), 100)) * 0.38).rounded())
     }
-    var eyeOverlayPct: Int { eyeOverlayPct() }
 
     // MARK: - 持久化
     func saveProfile() {

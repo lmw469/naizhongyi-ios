@@ -49,7 +49,7 @@ struct BottomBarView: View {
                             .foregroundColor(sel ? .white : (s.darkMode ? Color.white.opacity(0.78) : SV_CREAM_TXT))
                             .frame(maxWidth: .infinity)
                             .frame(height: 44)
-                            .background(sel ? (s.darkMode ? Color(hex: 0x26423A) : s.greenC).ignoresSafeArea(edges: .bottom) : Color.clear)
+                            .background(sel ? (s.darkMode ? Color(hex: 0x26423A) : s.greenC) : Color.clear)
                             .overlay(
                                 shape.stroke(
                                     sel ? (s.darkMode ? Color(hex: 0x8FB3A4) : Color(hex: 0x3B6627)) : Color.clear,

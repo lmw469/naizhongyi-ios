@@ -656,7 +656,7 @@ extension AppStore {
         cloudBusy = false
     }
 
-    // MARK: 应用内更新（iOS 提示跳转浏览器）
+    // MARK: 应用内更新（TrollStore 一键安装新版 IPA）
     @MainActor
     func checkUpdate(manual: Bool = true) async {
         if updChecking { return }
@@ -665,12 +665,13 @@ extension AppStore {
         do {
             let body = try await cloudHttp("GET", UPDATE_MANIFEST_URL, nil)
             let o = jsonObject(body)
-            let vc = (o["versionCode"] as? NSNumber)?.intValue ?? 0
-            if vc > APP_VERSION_CODE {
+            let vc = (o["iosVersionCode"] as? NSNumber)?.intValue ?? 0
+            let url = o["iosUrl"] as? String ?? ""
+            if vc > APP_VERSION_CODE && !url.isEmpty {
                 updHasNew = true
-                updVersionName = o["versionName"] as? String ?? ""
-                updUrl = o["url"] as? String ?? ""
-                updNotes = o["notes"] as? String ?? ""
+                updVersionName = o["iosVersionName"] as? String ?? ""
+                updUrl = url
+                updNotes = o["iosNotes"] as? String ?? ""
                 updTip = "发现新版本 " + updVersionName + "，点下方「下载更新」"
             } else {
                 updHasNew = false
@@ -688,7 +689,18 @@ extension AppStore {
         if updUrl.isEmpty || updDownloading { return }
         updDownloading = true
         updProgress = 0
-        updTip = "iOS 版请在浏览器中打开更新页面，用 TestFlight / 重新安装新版本。"
+        if let scheme = URL(string: "apple-magnifier://install?url=" + updUrl), UIApplication.shared.canOpenURL(scheme) {
+            updTip = "正在交给 TrollStore 安装新版本…"
+            UIApplication.shared.open(scheme, options: [:]) { [weak self] ok in
+                DispatchQueue.main.async {
+                    guard let self = self else { return }
+                    self.updDownloading = false
+                    self.updTip = ok ? "已交给 TrollStore：请在弹出的安装界面点「安装」；数据不会丢。" : "未能打开 TrollStore，请复制下载链接到 Safari 下载 IPA 后用 TrollStore 打开。"
+                }
+            }
+            return
+        }
+        updTip = "未检测到 TrollStore（或未开启 URL Scheme）：请在 Safari 中打开下载页，下载 IPA 后用 TrollStore 打开安装。"
         if let url = URL(string: updUrl) {
             UIApplication.shared.open(url)
         }

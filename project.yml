@@ -34,6 +34,8 @@ targets:
         UIRequiresFullScreen: true
         NSPhotoLibraryUsageDescription: "用于选择护眼背景图或自定义头像，图片仅保存在本机。"
         ITSAppUsesNonExemptEncryption: false
+        LSApplicationQueriesSchemes:
+          - apple-magnifier
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.study.tcm
